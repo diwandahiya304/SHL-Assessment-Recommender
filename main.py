@@ -541,7 +541,12 @@ async def startup_event() -> None:
         logger.error(f"Startup failed: {e}")
         _ready = False
 
+from fastapi.responses import RedirectResponse
 
+@app.get("/")
+async def root():
+    """Redirect to API documentation."""
+    return RedirectResponse(url="/docs")
 @app.get("/health")
 async def health():
     """Health check — returns ok when service is ready."""
